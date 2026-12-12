@@ -42,13 +42,13 @@ SW1 pulls the shared **E-STOP** net low through a 10 kΩ pull-up (R1). The net i
 
 ### Status LED Output (D1–D5, R2, R4, R6, R8, R9)
 
-Each LED is driven straight from a PIC pin through a 220 Ω resistor, which limits the current to 15 mA or less. That is well within the pin's drive rating. The white LED (D1) shows system status, and D2–D5 show the state of each teammate node. A user can see at a glance which node has failed, which supports requirement 1.1 (feedback to the user).
+Each LED is driven straight from a PIC pin through a 220 Ω resistor, which limits the current to 15 mA or less. That is well within the pin's drive rating. BOARD_3_LED (RF7) can also be switched over to the CCP1 PWM output using Peripheral Pin Select, so it can fade in and out ("breathe"). The white LED (D1) shows system status, and D2–D5 show the state of each teammate node. A user can see at a glance which node has failed, which supports requirement 1.1 (feedback to the user).
 
 ### 16×2 Character LCD (DS1, NHD-0216K1Z-NSW-BBW-L)
 
 * **4-bit parallel interface:** DB4–DB7 connect to RB0–RB3, E to RC6 and RS to RD4. DB0–DB3 are not connected. Using 4-bit mode saves four pins compared with 8-bit mode.
 * **R/W is tied to GND:** the display is write-only. The firmware waits a fixed delay after each command instead of reading the busy flag, which saves another pin.
-* **Contrast is set by PWM instead of a trim pot:** RA2 outputs PWM through R12 (1 kΩ) into C5 (0.1 µF). This RC low-pass filter turns the PWM into a steady DC voltage on V0, so the contrast can be adjusted in firmware. Nothing has to be adjusted by hand on the board.
+* **Contrast is set from a microcontroller pin instead of a trim pot:** RA2 drives V0 through R12 (1 kΩ), with C5 (0.1 µF) to filter noise. The current firmware holds RA2 low, which gives full contrast. Because R12 and C5 form a low-pass filter, RA2 could later output PWM to adjust the contrast in firmware. Nothing has to be adjusted by hand on the board.
 * **Backlight:** pins 15/16 connect to +5 V and GND. The module has a built-in series resistor, so no external resistor is needed.
 * **C4 (0.1 µF):** decouples the LCD's supply. TP3 and TP10 provide probe points.
 
@@ -60,22 +60,32 @@ SW2 is a spare user button on RF5 with a 10 kΩ pull-up (R3). It is used to step
 
 | PIC Pin | Net | Function | Direction |
 | --- | --- | --- | --- |
-| RC2 / RC3 | C1_UART_TX / C1_UART_RX | UART to Connector C1 (J6) | Out / In |
-| RA3 / RA4 | C2_UART_TX / C2_UART_RX | UART to Connector C2 (J1) | Out / In |
-| RD0 / RD1 | C3_UART_TX / C3_UART_RX | UART to Connector C3 (J13) | Out / In |
-| RF0 / RF1 | C4_UART_TX / C4_UART_RX | UART to Connector C4 (J14) | Out / In |
+| RC2 / RC3 | C1_UART_TX / C1_UART_RX | UART1 to Connector C1 (J6). As built, RX is RC4 (see Board Rework) | Out / In |
+| RA3 / RA4 | C2_UART_TX / C2_UART_RX | UART3 to Connector C2 (J1) | Out / In |
+| RD0 / RD1 | C3_UART_TX / C3_UART_RX | UART4 to Connector C3 (J13) | Out / In |
+| RF0 / RF1 | C4_UART_TX / C4_UART_RX | UART5 to Connector C4 (J14) | Out / In |
 | RC5, RC7, RD3, RF2 | C1–C4_ALERT | ALERT from each node (10 kΩ pull-up) | In |
 | RB5 | ESTOP | E-Stop button and shared E-STOP line | In |
 | RB0, RB1, RB2, RB3 | DB4, DB5, DB6, DB7 | LCD data (4-bit) | Out |
 | RC6 / RD4 | LCD_E / LCD_RS | LCD enable / register select | Out |
-| RA2 | LCD_CONTRAST | PWM to RC filter, then LCD V0 | Out (PWM) |
+| RA2 | LCD_CONTRAST | LCD V0 through R12/C5 (held low for full contrast) | Out |
 | RA0 | STATUS_LED | White status LED (D1) | Out |
-| RD6, RD7, RF7, RF6 | BOARD_1–4_LED | Node status LEDs (D2–D5) | Out |
+| RD6, RD7, RF7, RF6 | BOARD_1–4_LED | Node status LEDs (D2–D5); RF7 can also be CCP1 PWM | Out |
 | RF5 | DEBUGGING_PB | Debug push-button (SW2) | In |
 | RF4, RE1, RE0, RC1 | DEBUGGING_PIN1–4 | Debug test pins (J7, J10–J12) | Out |
-| RA1, RA5, RA6, RA7, RC0, RC4, RD2, RD5, RE2 | SPARE_GPIO J16–J24 | Spare, broken out to headers | — |
+| RA1, RA5, RA6, RA7, RC0, RD2, RD5, RE2 | SPARE_GPIO J16–J23 | Spare, broken out to headers | — |
+| RC4 | SPARE_GPIO J24 | As built: UART1 RX (see Board Rework) | In |
 | VTG | +5V | Target power from the board's regulator | Power |
 | VOFF | J8 / J9 jumper to GND | Turns off the Nano's on-board regulator | — |
+
+## Board Rework (As Built)
+
+Two problems were found while testing the manufactured board. Both were fixed without making a new PCB:
+
+* **J6 pin 2 (C1_UART_RX, RC3) does not connect.** UART1's receive input was moved to **RC4** with Peripheral Pin Select (`U1RXPPS = 0x14`). RC4 is brought out on the spare-GPIO header J24.
+* **J24 also had a bad connection.** The incoming TX wire is soldered straight to the RC4 pin on the Curiosity Nano instead. The IR proximity board now uses this path, at 115200 baud.
+
+Because of this, the motor (grip actuation) board is connected to **Connector C4 (UART5, RX = RF1)**. The firmware recognizes each board by the content of its messages, so the boards do not have to be plugged into specific ports. The KiCad schematic still shows the original routing. The changes are recorded here and in the [Microcontroller Code](../07-Microcontroller-Code/Microcontroller-Code.md) page.
 
 ## How the Design Meets the Requirements
 
