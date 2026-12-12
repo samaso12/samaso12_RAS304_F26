@@ -585,6 +585,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#navigating-this-datasheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Navigating This Datasheet
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1216,6 +1227,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#navigating-this-datasheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Navigating This Datasheet
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1259,29 +1281,118 @@
 <center>
 <font size="6">Sakiya Mason's Datasheet</font><br>
 as part of<br>
-<font size="8"> Project Gripper</font><br>
+<font size="8">End-Effector: Force-Sensing Gripper</font><br>
 for<br>
-<font size="5"> Team 104 </font><br>
+<font size="5">Team 104 · RAS 304 · Arizona State University</font><br>
 
 **Submission: Fall 2026**
 </center>
 
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="06-PCB%20Design/PCB-Final-Front.jpg" data-desc-position="bottom"><img alt="Assembled Bus Master and UI Node PCB" src="06-PCB%20Design/PCB-Final-Front.jpg"></a></p>
+<p><strong>Figure 1:</strong> The assembled Bus Master &amp; UI Node (Board 1).</p>
 <h2 id="introduction">Introduction</h2>
-<ul>
-<li>The purpose of this datasheet is to keep a journal of my individual contributions to my embedded systems group project.</li>
-</ul>
+<p>This datasheet documents my individual contribution to Team 104's embedded systems project. The full project is described in the <a href="https://ras304-f26-team104.github.io/RAS304-F26-104/">Team 104 team report</a>.</p>
 <h3 id="project-summary">Project Summary</h3>
-<ul>
-<li>This is my version of the team project. When it is shared outside of the official team report, you, the reader, will have a clear idea of the project's direction and how my work contributes to its overall success.</li>
-<li>Link to my <a href="https://ras304-f26-team104.github.io/RAS304-F26-104/">team report.</a></li>
-</ul>
+<p>Team 104 is building a <strong>robotic gripper end-effector that senses how much force it applies</strong> to the object it is holding. The system has five boards. Each is built on a PIC18F57Q43 Curiosity Nano, and they are connected in a hub-and-spoke layout:</p>
+<table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Teammate</th>
+<th>Node</th>
+<th>Datasheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Board 1</strong></td>
+<td><strong>Sakiya Mason</strong></td>
+<td><strong>Bus Master &amp; UI Node (hub)</strong></td>
+<td>This site</td>
+</tr>
+<tr>
+<td>Board 2</td>
+<td>Emmanuel Garcia</td>
+<td>Grip actuation (motor)</td>
+<td><a href="https://emmanuelgarcia2006.github.io/engarci7_RAS304_F26/">Emmanuel's datasheet</a></td>
+</tr>
+<tr>
+<td>Board 3</td>
+<td>Jared Chapman</td>
+<td>Tactile force sensing</td>
+<td><a href="https://jmchapman06.github.io/1238518829_RAS304_F26/">Jared's datasheet</a></td>
+</tr>
+<tr>
+<td>Board 4</td>
+<td>Joseph Zimmerman</td>
+<td>Object proximity (IR)</td>
+<td><a href="https://thespiff.github.io/jmzimme7_RAS304_F26/">Joseph's datasheet</a></td>
+</tr>
+<tr>
+<td>Board 5</td>
+<td>Aakash Kumar</td>
+<td>Accelerometer slip detection</td>
+<td><a href="https://iicaros.github.io/akuma501_RAS304_F26/">Aakash's datasheet</a></td>
+</tr>
+</tbody>
+</table>
+<p>The hub collects data from the four sensing and actuation nodes over a dedicated UART link for each node. The data is used to adjust grip strength, protect fragile objects and recover when an object slips.</p>
 <h3 id="my-contribution">My Contribution</h3>
+<p>I designed, built and tested <strong>Board 1, the Bus Master &amp; UI Node</strong>:</p>
 <ul>
-<li>My team's introduction</li>
-<li>Here's help for unfamiliar readers to navigate to areas of interest. Information like:</li>
+<li><strong>Hub:</strong> one UART link and one ALERT line for each of the four teammate nodes, plus a hardwired E-Stop line that reaches every node.</li>
+<li><strong>User interface:</strong> a 16×2 LCD that shows live force, motor and slip data, and five indicator LEDs.</li>
+<li><strong>Power:</strong> a 9 V wall supply, 500 mA fuse, reverse-polarity diode and L7805CV 5 V regulator.</li>
+<li><strong>Firmware:</strong> reads every node's messages, detects each link's baud rate automatically, and drives the display and LEDs.</li>
 </ul>
-<p>To review the details listed of the material used to construct the subsection, you can review it in the <a href="https://embedded-systems-design.github.io/EGR304DataSheetTemplate/03-BOM/BOM/">"BOM"</a> section of the datasheet.</p>
-<p>For all the sections</p>
+<p>I was also one of the team's assignment leaders, which meant checking rubrics and collecting the team's work before each submission.</p>
+<h3 id="navigating-this-datasheet">Navigating This Datasheet</h3>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What You Will Find</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01-Block-Diagram/Block-Diagram/">01 Block Diagram</a></td>
+<td>How the board is organized and how it meets the team requirements</td>
+</tr>
+<tr>
+<td><a href="02-Component-Selection/Component-Selection/">02 Component Selection</a></td>
+<td>Comparison tables for each major part, the final choices and the pin table</td>
+</tr>
+<tr>
+<td><a href="03-BOM/BOM/">03 BOM</a></td>
+<td>Final bill of materials with reference designators</td>
+</tr>
+<tr>
+<td><a href="04-Schematic/schematic/">04 Schematic</a></td>
+<td>Circuit description, pin table and as-built rework</td>
+</tr>
+<tr>
+<td><a href="05-Power-Budget/Power-Budget/">05 Power Budget</a></td>
+<td>Worst-case current budget in the course template</td>
+</tr>
+<tr>
+<td><a href="06-PCB%20Design/PCB-Design/">06 PCB Design</a></td>
+<td>KiCad views and photos of the board before and after assembly</td>
+</tr>
+<tr>
+<td><a href="07-Microcontroller-Code/Microcontroller-Code/">07 Microcontroller Code</a></td>
+<td>Firmware description and MPLAB X project</td>
+</tr>
+<tr>
+<td><a href="08-Hardware-V2/Hardware-V2/">08 Hardware V2</a></td>
+<td>What I would improve in a second revision</td>
+</tr>
+<tr>
+<td><a href="09-Resources/Resources/">09 Resources</a></td>
+<td>All source files in one place</td>
+</tr>
+</tbody>
+</table>
 
 
 
