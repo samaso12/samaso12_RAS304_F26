@@ -807,6 +807,89 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#power-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Power Budget
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Power Budget">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Major components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-5-v-power-rail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. +5 V power rail
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-regulator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. Regulator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d-external-power-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D. External power source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e-battery-life" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E. Battery life
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spreadsheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spreadsheet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#conclusions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -818,10 +901,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#resouces" class="md-nav__link">
+  <a href="#resources" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Resouces
+        Resources
       
     </span>
   </a>
@@ -1000,6 +1083,89 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#power-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Power Budget
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Power Budget">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Major components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-5-v-power-rail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. +5 V power rail
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-regulator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. Regulator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d-external-power-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D. External power source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e-battery-life" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E. Battery life
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spreadsheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spreadsheet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#conclusions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1011,10 +1177,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#resouces" class="md-nav__link">
+  <a href="#resources" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Resouces
+        Resources
       
     </span>
   </a>
@@ -1097,17 +1263,146 @@
   <h1>Power Budget</h1>
 
 <h2 id="overview">Overview</h2>
-<p>Write a overview of what you did and why you did a Power Budget.</p>
-<blockquote>
-<p>Capture your power budge as a image to display. Take time to get clean breaks and a well organized layout.</p>
-</blockquote>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../budgetPg1.png" data-desc-position="bottom"><img alt="budget1" height:_300_="" src="../budgetPg1.png" style="" width:_350_=""></a></p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../budgetPg2.png" data-desc-position="bottom"><img alt="budget2" height:_300_="" src="../budgetPg2.png" style="" width:_350_=""></a></p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../budgetPg3.png" data-desc-position="bottom"><img alt="budget3" height:_300_="" src="../budgetPg3.png" style="" width:_350_=""></a></p>
+<p>The power budget checks that the power source and voltage regulator chosen on the <a href="../../02-Component-Selection/Component-Selection/">Component Selection</a> page can run every powered part of the <strong>Bus Master &amp; UI Node</strong> at the same time, with margin to spare. It follows the course template (sections A–E). For each part it uses the <strong>absolute maximum</strong> current from the datasheet, not the typical current, so the result is a worst case.</p>
+<p>The node has a single <strong>+5 V rail</strong>. A 9 V wall supply feeds the barrel jack (J5). The input passes through the 500 mA fuse (F1) and the 1N4007 reverse-polarity diode (D6), then the L7805CV linear regulator (U2) produces +5 V. That rail powers the PIC18F57Q43 Curiosity Nano through its VTG pin, the 16×2 LCD, the five indicator LEDs and the pull-up resistors. The teammate boards (Boards 2–5) have their own supplies, so no current goes to them through the ribbon connectors.</p>
+<h2 id="power-budget">Power Budget</h2>
+<h3 id="a-major-components">A. Major components</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Part Number</th>
+<th>Supply Voltage</th>
+<th>#</th>
+<th>Abs. Max Current (mA)</th>
+<th>Total (mA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontroller (Curiosity Nano target)</td>
+<td>PIC18F57Q43 (DM164150)</td>
+<td>1.8 – 5.5 V</td>
+<td>1</td>
+<td>13.8</td>
+<td>13.8</td>
+</tr>
+<tr>
+<td>16×2 character LCD — logic</td>
+<td>NHD-0216K1Z-NSW-BBW-L</td>
+<td>4.5 – 5.5 V</td>
+<td>1</td>
+<td>2.0</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>16×2 character LCD — LED backlight</td>
+<td>NHD-0216K1Z-NSW-BBW-L</td>
+<td>5.0 V</td>
+<td>1</td>
+<td>40</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Indicator LEDs with 220 Ω resistors</td>
+<td>D1–D5 (5 mm LEDs)</td>
+<td>5 V through 220 Ω</td>
+<td>5</td>
+<td>15</td>
+<td>75</td>
+</tr>
+</tbody>
+</table>
+<p>LEDs are normally left off a power budget. These five are included because together they draw more than half of the rail current. Each one is sized for the lowest forward voltage, 1.8 V: (5.0 V − 1.8 V) / 220 Ω = 14.5 mA, rounded up to 15 mA.</p>
+<h3 id="b-5-v-power-rail">B. +5 V power rail</h3>
+<table>
+<thead>
+<tr>
+<th>+5 V Rail</th>
+<th>mA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subtotal (all components above)</td>
+<td>130.8</td>
+</tr>
+<tr>
+<td>Safety margin</td>
+<td>25 %</td>
+</tr>
+<tr>
+<td><strong>Total current required on +5 V rail</strong></td>
+<td><strong>163.5</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="c-regulator">C. Regulator</h3>
+<table>
+<thead>
+<tr>
+<th>Regulator</th>
+<th>Part Number</th>
+<th>Input Range</th>
+<th>Max Output (mA)</th>
+<th>Required (mA)</th>
+<th><strong>Remaining (mA)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+5 V linear regulator</td>
+<td>STMicroelectronics L7805CV</td>
+<td>7 – 35 V</td>
+<td>1500</td>
+<td>163.5</td>
+<td><strong>1336.5</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The regulator selection table (three options, with pros, cons and rationale) is on the <a href="../../02-Component-Selection/Component-Selection/">Component Selection</a> page.</p>
+<h3 id="d-external-power-source">D. External power source</h3>
+<table>
+<thead>
+<tr>
+<th>Power Source</th>
+<th>Part Number</th>
+<th>Output</th>
+<th>Max Current (mA)</th>
+<th>Load (mA)</th>
+<th><strong>Remaining (mA)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plug-in wall supply</td>
+<td>Adafruit 63 (DigiKey 1528-63-ND)</td>
+<td>9 V DC</td>
+<td>1000</td>
+<td>163.5 (+5 V rail) + 8 (L7805CV quiescent) = 171.5</td>
+<td><strong>828.5</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="e-battery-life">E. Battery life</h3>
+<p>Not applicable: the node runs from a wall supply and has no battery.</p>
+<h3 id="spreadsheet">Spreadsheet</h3>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../Power-Budget-Sakiya.png" data-desc-position="bottom"><img alt="Power budget spreadsheet for the Bus Master and UI Node" src="../Power-Budget-Sakiya.png"></a></p>
+<p><strong>Figure 1:</strong> Power budget in the course template layout. The download links are under Resources.</p>
 <h2 id="conclusions">Conclusions</h2>
-<p>From the prepare Power Budget, .....</p>
-<h2 id="resouces">Resouces</h2>
-<p>The power budget as a PDF download is available <a href="../PowerBudgetExample.pdf"><em>here</em></a>, and a Microsoft Excel Sheet <a href="../PowerBudgetExample.xlsx"><em>here</em></a>.</p>
+<ul>
+<li><strong>The supply and regulator are both more than adequate.</strong> The worst-case load including the 25 % margin is 163.5 mA. That uses about 11 % of the L7805CV's 1.5 A rating and about 17 % of the 9 V, 1 A wall supply. Neither remaining-current figure is close to negative.</li>
+<li><strong>The regulator does not need a heatsink.</strong> The 1N4007 drops about 0.8 V, so the regulator input is about 8.2 V. At 163.5 mA the L7805CV dissipates (8.2 V − 5 V) × 0.1635 A + 8.2 V × 8 mA ≈ <strong>0.59 W</strong>. With the TO-220's 50 °C/W junction-to-ambient rating, the junction runs about 30 °C above room temperature, far below the 125 °C limit. A 12 V input would roughly double this heat, which is one reason 9 V was chosen.</li>
+<li><strong>The input meets the team's product requirements.</strong> Requirement 2.17 asks for a 5 V rail within 4.75–5.25 V from a 9 V input. The L7805CV is specified for 4.8–5.2 V. Requirement 6.4 asks for over-current protection at 1.5 A or less, and the 500 mA fuse F1 provides it while staying about three times above the expected load.</li>
+<li><strong>The LCD backlight and the LEDs set the budget.</strong> Together they are 115 mA of the 130.8 mA subtotal, while the microcontroller is only 13.8 mA. If current ever needs to come down, the firmware can turn off unused board LEDs or dim the backlight. No hardware change would be needed.</li>
+<li><strong>The budget leaves room to grow.</strong> About 1.3 A of regulator capacity is unused. The spare ribbon pins (5–7) could carry +5 V to a teammate node later without replacing the supply.</li>
+</ul>
+<h2 id="resources">Resources</h2>
+<ul>
+<li>Power budget spreadsheet (Excel, with live formulas): <a href="../Power-Budget-Sakiya.xlsx">Power-Budget-Sakiya.xlsx</a></li>
+<li>Power budget as a PDF: <a href="../Power-Budget-Sakiya.pdf">Power-Budget-Sakiya.pdf</a></li>
+<li>Datasheets used: PIC18F27/47/57Q43 data sheet (Microchip), NHD-0216K1Z-NSW-BBW-L (Newhaven Display), L78 series (STMicroelectronics)</li>
+</ul>
 
 
 
