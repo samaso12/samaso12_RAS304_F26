@@ -40,6 +40,33 @@ The first version of this diagram showed the board powered from a PC USB port. I
 | Four identical 8-pin connectors | 3.1, 4.3 (simple assembly, easy replacement) | Any node plugs into any port, and a node can be swapped without tools |
 | Debug button, debug pins and spare GPIO | 2.12 (avoid deep electromechanical debugging) | Give quick access for test modes, oscilloscope probing and later fixes |
 
+## Place in the Team Design
+
+This board is **Board 1** in the [Team 104 block diagram](https://ras304-f26-team104.github.io/RAS304-F26-104/06-team-block-diagram/). The planned connections to each teammate node are:
+
+| Hub Connector | Team Node | Teammate | Hub UART (as built) |
+| --- | --- | --- | --- |
+| Connector 1 (C1, J6) | Board 2: Grip actuation | Emmanuel Garcia | UART1 |
+| Connector 2 (C2, J1) | Board 3: Tactile force sensing | Jared Chapman | UART3 |
+| Connector 3 (C3, J13) | Board 4: Object proximity (IR) | Joseph Zimmerman | UART4 |
+| Connector 4 (C4, J14) | Board 5: Accelerometer slip detection | Aakash Kumar | UART5 |
+
+**The ribbon cable pinout is the same as on the team diagram:** pin 1 is UART hub → node, pin 2 is UART node → hub, pin 3 is E-STOP (hub → node), pin 4 is ALERT (node → hub), pins 5–7 are spare and pin 8 is GND.
+
+**Signal levels shared with the team:**
+
+* **ALERT is active-low.** The hub has a 10 kΩ pull-up on each ALERT line, so a node signals an alert by pulling pin 4 **low**.
+* **E-STOP is active-low.** It is pulled low on every connector when SW1 is pressed.
+
+**As-built differences from the team diagram.** The Board 1 box on the team block diagram shows the pin assignments from the original proposal. The board was built from the [schematic](../04-Schematic/schematic.md), which changes the following:
+
+* The connector UART, E-STOP and ALERT pins are those shown in Figure 1 above.
+* E-STOP is one shared line on RB5 for all four connectors, not a separate pin for each connector.
+* RF0/RF1 are used for Connector 4, not for a host-PC debug UART.
+* RA2 is the LCD contrast pin, and the status LED is on RA0.
+* The board adds a 16×2 LCD and four node LEDs.
+* As built, UART1 receive moved from RC3 to RC4, and the motor node is wired to Connector 4. The firmware recognizes each node by its messages, so any node works on any port.
+
 ## Design Decisions
 
 * **One rail only.** Every part on this board runs from 5 V, so a single regulator is enough. Using one rail keeps the parts count and the power budget simple (see the [Power Budget](../05-Power-Budget/Power-Budget.md)).
