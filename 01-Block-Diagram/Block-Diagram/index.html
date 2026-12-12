@@ -686,6 +686,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#place-in-the-team-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Place in the Team Design
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#design-decisions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1297,6 +1308,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#place-in-the-team-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Place in the Team Design
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#design-decisions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1475,6 +1497,59 @@
 </tr>
 </tbody>
 </table>
+<h2 id="place-in-the-team-design">Place in the Team Design</h2>
+<p>This board is <strong>Board 1</strong> in the <a href="https://ras304-f26-team104.github.io/RAS304-F26-104/06-team-block-diagram/">Team 104 block diagram</a>. The planned connections to each teammate node are:</p>
+<table>
+<thead>
+<tr>
+<th>Hub Connector</th>
+<th>Team Node</th>
+<th>Teammate</th>
+<th>Hub UART (as built)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connector 1 (C1, J6)</td>
+<td>Board 2: Grip actuation</td>
+<td>Emmanuel Garcia</td>
+<td>UART1</td>
+</tr>
+<tr>
+<td>Connector 2 (C2, J1)</td>
+<td>Board 3: Tactile force sensing</td>
+<td>Jared Chapman</td>
+<td>UART3</td>
+</tr>
+<tr>
+<td>Connector 3 (C3, J13)</td>
+<td>Board 4: Object proximity (IR)</td>
+<td>Joseph Zimmerman</td>
+<td>UART4</td>
+</tr>
+<tr>
+<td>Connector 4 (C4, J14)</td>
+<td>Board 5: Accelerometer slip detection</td>
+<td>Aakash Kumar</td>
+<td>UART5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The ribbon cable pinout is the same as on the team diagram:</strong> pin 1 is UART hub → node, pin 2 is UART node → hub, pin 3 is E-STOP (hub → node), pin 4 is ALERT (node → hub), pins 5–7 are spare and pin 8 is GND.</p>
+<p><strong>Signal levels shared with the team:</strong></p>
+<ul>
+<li><strong>ALERT is active-low.</strong> The hub has a 10 kΩ pull-up on each ALERT line, so a node signals an alert by pulling pin 4 <strong>low</strong>.</li>
+<li><strong>E-STOP is active-low.</strong> It is pulled low on every connector when SW1 is pressed.</li>
+</ul>
+<p><strong>As-built differences from the team diagram.</strong> The Board 1 box on the team block diagram shows the pin assignments from the original proposal. The board was built from the <a href="../../04-Schematic/schematic/">schematic</a>, which changes the following:</p>
+<ul>
+<li>The connector UART, E-STOP and ALERT pins are those shown in Figure 1 above.</li>
+<li>E-STOP is one shared line on RB5 for all four connectors, not a separate pin for each connector.</li>
+<li>RF0/RF1 are used for Connector 4, not for a host-PC debug UART.</li>
+<li>RA2 is the LCD contrast pin, and the status LED is on RA0.</li>
+<li>The board adds a 16×2 LCD and four node LEDs.</li>
+<li>As built, UART1 receive moved from RC3 to RC4, and the motor node is wired to Connector 4. The firmware recognizes each node by its messages, so any node works on any port.</li>
+</ul>
 <h2 id="design-decisions">Design Decisions</h2>
 <ul>
 <li><strong>One rail only.</strong> Every part on this board runs from 5 V, so a single regulator is enough. Using one rail keeps the parts count and the power budget simple (see the <a href="../../05-Power-Budget/Power-Budget/">Power Budget</a>).</li>
