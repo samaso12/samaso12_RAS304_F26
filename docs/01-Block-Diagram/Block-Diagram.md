@@ -24,6 +24,22 @@ The first version of this diagram showed the board powered from a PC USB port. I
 * **Connectors:** each teammate connector is now labelled with its PIC pins and the 8-pin ribbon pinout used by the whole team.
 * **As-built rework:** J6's RX line did not connect, so UART1 receive was moved from RC3 to RC4. The [Schematic](../04-Schematic/schematic.md) page explains the change.
 
+## How Each Element Meets the Product Requirements
+
+| Block Diagram Element | Team Product Requirement(s) | How It Helps |
+| --- | --- | --- |
+| 9 V wall supply → barrel jack | 2.17 (5 V rail from a 9 V input) | Supplies the input voltage the requirement specifies, with enough headroom for a linear regulator |
+| 500 mA fuse (F1) | 6.4 (over-current protection at 1.5 A or less) | Opens on a short circuit, protecting the board and the supply |
+| Reverse-polarity diode (D6) | 3.1, 3.4 (simple, safe assembly and use) | A supply plugged in with the wrong polarity cannot damage the board |
+| L7805CV 5 V regulator | 2.17 (5 V within 4.75–5.25 V) | Holds the rail at 4.8–5.2 V for the MCU, LCD and LEDs |
+| PIC18F57Q43 Curiosity Nano | 3.7, 3.8 (works with common control hardware) | Programs over USB with no extra tools, and has five UARTs for the node links |
+| 16×2 LCD | 1.1 (feedback to the user) | Shows live force, motor and slip readings, plus E-Stop and alert messages |
+| Five indicator LEDs | 1.1, 2.12 (feedback, easy debugging) | Show at a glance which node has an alert or is active |
+| E-Stop button and shared E-STOP line | 2.4, 6.9 (protect the actuator, enforce limits) | Stops every node in hardware, even if firmware has frozen |
+| ALERT lines with pull-ups | 2.4, 2.10, 2.16 (fast fault handling) | Each node can signal a fault immediately, without a UART message |
+| Four identical 8-pin connectors | 3.1, 4.3 (simple assembly, easy replacement) | Any node plugs into any port, and a node can be swapped without tools |
+| Debug button, debug pins and spare GPIO | 2.12 (avoid deep electromechanical debugging) | Give quick access for test modes, oscilloscope probing and later fixes |
+
 ## Design Decisions
 
 * **One rail only.** Every part on this board runs from 5 V, so a single regulator is enough. Using one rail keeps the parts count and the power budget simple (see the [Power Budget](../05-Power-Budget/Power-Budget.md)).
