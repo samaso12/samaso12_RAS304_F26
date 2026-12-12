@@ -1324,7 +1324,7 @@
 <tr>
 <td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../LCD.png" data-desc-position="bottom"><img alt="" src="../LCD.png" width="150"></a><br><strong>Option 1.</strong><br>Newhaven NHD-0216K1Z-NSW-BBW-L, 16x2 character LCD<br>DigiKey: 1548-NHD-0216K1Z-NSW-BBW-L-ND<br>$7.44/each<br><a href="https://www.digikey.com/en/products/detail/newhaven-display-intl/NHD-0216K1Z-NSW-BBW-L/1701179">Newhaven 16x2 LCD on DigiKey</a></td>
 <td>* Least expensive option, and over 2,400 in stock<br>* Runs on the same 5V rail (4.5V to 5.5V) with a white LED backlight<br>* Standard ST7066U/HD44780-compatible controller with a detailed Newhaven datasheet and many PIC code examples<br>* Through-hole 0.1" header pins</td>
-<td>* Parallel interface uses at least 6 PIC I/O pins in 4-bit mode<br>* Needs a contrast potentiometer and backlight resistor on the PCB<br>* Text only; no graphics</td>
+<td>* Parallel interface uses at least 6 PIC I/O pins in 4-bit mode<br>* Needs a contrast voltage on V0 (on our board this comes from RA2 through an RC network, not a potentiometer)<br>* Text only; no graphics</td>
 </tr>
 <tr>
 <td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../LCD_Adafruit_181.png" data-desc-position="bottom"><img alt="" src="../LCD_Adafruit_181.png" width="150"></a><br><strong>Option 2.</strong><br>Adafruit 181, standard 16x2 LCD<br>DigiKey: 1528-181-ND<br>$9.95/each<br><a href="https://www.digikey.com/en/products/detail/adafruit-industries-llc/181/5774228">Adafruit 16x2 LCD on DigiKey</a></td>
@@ -1339,7 +1339,7 @@
 </tbody>
 </table>
 <p><strong>Choice:</strong> Option 1: Newhaven NHD-0216K1Z-NSW-BBW-L</p>
-<p><strong>Rationale:</strong> The PIC18F57Q43 has plenty of spare digital I/O, so the 6 pins a parallel LCD needs in 4-bit mode are not a real constraint. That removes the main advantage of the SerLCD, which costs nearly five times as much and could conflict with the UART lines used for the team bus. Between the two parallel displays, the Newhaven part is less expensive, accepts a wider supply range, and has a more complete datasheet. Its contrast potentiometer and backlight resistor are passive parts that add very little cost.</p>
+<p><strong>Rationale:</strong> The PIC18F57Q43 has plenty of spare digital I/O, so the 6 pins a parallel LCD needs in 4-bit mode are not a real constraint. That removes the main advantage of the SerLCD, which costs nearly five times as much and could conflict with the UART lines used for the team bus. Between the two parallel displays, the Newhaven part is less expensive, accepts a wider supply range, and has a more complete datasheet. Its backlight has a built-in series resistor, and its contrast voltage comes from a microcontroller pin through a resistor and capacitor, so the parts it needs around it cost very little.</p>
 <h3 id="how-the-selections-meet-the-product-requirements">How the Selections Meet the Product Requirements</h3>
 <table>
 <thead>
@@ -1384,39 +1384,39 @@
 </thead>
 <tbody>
 <tr>
-<td>RC2 / RC3</td>
+<td>RC2 / RC3 → RC4</td>
 <td>C1_UART_TX / C1_UART_RX</td>
-<td>UART1 TX / RX (Connector C1, J6)</td>
+<td>UART1 TX / RX (Connector C1, J6). As built, RX moved to RC4 (see Schematic page, Board Rework)</td>
 <td>Out / In</td>
 </tr>
 <tr>
 <td>RA3 / RA4</td>
 <td>C2_UART_TX / C2_UART_RX</td>
-<td>UART2 TX / RX (Connector C2, J1)</td>
+<td>UART3 TX / RX (Connector C2, J1)</td>
 <td>Out / In</td>
 </tr>
 <tr>
 <td>RD0 / RD1</td>
 <td>C3_UART_TX / C3_UART_RX</td>
-<td>UART3 TX / RX (Connector C3, J13)</td>
+<td>UART4 TX / RX (Connector C3, J13)</td>
 <td>Out / In</td>
 </tr>
 <tr>
 <td>RF0 / RF1</td>
 <td>C4_UART_TX / C4_UART_RX</td>
-<td>UART4 TX / RX (Connector C4, J14)</td>
+<td>UART5 TX / RX (Connector C4, J14)</td>
 <td>Out / In</td>
 </tr>
 <tr>
 <td>RC5, RC7, RD3, RF2</td>
 <td>C1–C4_ALERT</td>
-<td>GPIO input, interrupt-on-change</td>
+<td>GPIO input, TTL input level</td>
 <td>In</td>
 </tr>
 <tr>
 <td>RB5</td>
 <td>ESTOP</td>
-<td>GPIO input, interrupt-on-change</td>
+<td>GPIO input, TTL input level</td>
 <td>In</td>
 </tr>
 <tr>
@@ -1434,13 +1434,19 @@
 <tr>
 <td>RA2</td>
 <td>LCD_CONTRAST</td>
-<td>PWM output, RC-filtered to LCD V0</td>
+<td>GPIO output, held low for full contrast; drives LCD V0 through R12/C5</td>
 <td>Out</td>
 </tr>
 <tr>
-<td>RA0, RD6, RD7, RF7, RF6</td>
-<td>STATUS_LED, BOARD_1–4_LED</td>
+<td>RA0, RD6, RD7, RF6</td>
+<td>STATUS_LED, BOARD_1, 2, 4_LED</td>
 <td>GPIO output</td>
+<td>Out</td>
+</tr>
+<tr>
+<td>RF7</td>
+<td>BOARD_3_LED</td>
+<td>GPIO output, or CCP1 PWM through PPS to make the LED "breathe"</td>
 <td>Out</td>
 </tr>
 <tr>
@@ -1456,8 +1462,8 @@
 <td>Out</td>
 </tr>
 <tr>
-<td>RA1, RA5–RA7, RC0, RC4, RD2, RD5, RE2</td>
-<td>SPARE_GPIO J16–J24</td>
+<td>RA1, RA5–RA7, RC0, RD2, RD5, RE2</td>
+<td>SPARE_GPIO J16–J23</td>
 <td>Not used</td>
 <td>—</td>
 </tr>
