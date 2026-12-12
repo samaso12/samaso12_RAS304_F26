@@ -34,13 +34,13 @@ This page compares candidate parts for each major component of my subsystem, the
 
 | **Solution** | **Pros** | **Cons** |
 | --- | --- | --- |
-| ![](LCD.png){ width=150 }<br>**Option 1.**<br>Newhaven NHD-0216K1Z-NSW-BBW-L, 16x2 character LCD<br>DigiKey: 1548-NHD-0216K1Z-NSW-BBW-L-ND<br>$7.44/each<br>[Newhaven 16x2 LCD on DigiKey](https://www.digikey.com/en/products/detail/newhaven-display-intl/NHD-0216K1Z-NSW-BBW-L/1701179) | \* Least expensive option, and over 2,400 in stock<br>\* Runs on the same 5V rail (4.5V to 5.5V) with a white LED backlight<br>\* Standard ST7066U/HD44780-compatible controller with a detailed Newhaven datasheet and many PIC code examples<br>\* Through-hole 0.1" header pins | \* Parallel interface uses at least 6 PIC I/O pins in 4-bit mode<br>\* Needs a contrast potentiometer and backlight resistor on the PCB<br>\* Text only; no graphics |
+| ![](LCD.png){ width=150 }<br>**Option 1.**<br>Newhaven NHD-0216K1Z-NSW-BBW-L, 16x2 character LCD<br>DigiKey: 1548-NHD-0216K1Z-NSW-BBW-L-ND<br>$7.44/each<br>[Newhaven 16x2 LCD on DigiKey](https://www.digikey.com/en/products/detail/newhaven-display-intl/NHD-0216K1Z-NSW-BBW-L/1701179) | \* Least expensive option, and over 2,400 in stock<br>\* Runs on the same 5V rail (4.5V to 5.5V) with a white LED backlight<br>\* Standard ST7066U/HD44780-compatible controller with a detailed Newhaven datasheet and many PIC code examples<br>\* Through-hole 0.1" header pins | \* Parallel interface uses at least 6 PIC I/O pins in 4-bit mode<br>\* Needs a contrast voltage on V0 (on our board this comes from RA2 through an RC network, not a potentiometer)<br>\* Text only; no graphics |
 | ![](LCD_Adafruit_181.png){ width=150 }<br>**Option 2.**<br>Adafruit 181, standard 16x2 LCD<br>DigiKey: 1528-181-ND<br>$9.95/each<br>[Adafruit 16x2 LCD on DigiKey](https://www.digikey.com/en/products/detail/adafruit-industries-llc/181/5774228) | \* Same HD44780-style command set as Option 1, so code is interchangeable<br>\* Adafruit tutorials and libraries are well documented<br>\* In stock and through-hole | \* Costs more than Option 1 for an equivalent display<br>\* Narrower 4.8V to 5.2V supply range, so it is less tolerant of rail droop<br>\* Same pin count and contrast-pot requirements as Option 1 |
 | ![](LCD_SparkFun_SerLCD.png){ width=150 }<br>**Option 3.**<br>SparkFun SerLCD 16x2 (LCD-16396)<br>DigiKey: 1568-16396-ND<br>$35.79/each<br>[SparkFun SerLCD on DigiKey](https://www.digikey.com/en/products/detail/sparkfun-electronics/16396/13171326) | \* On-board ATmega328P handles the display, so the PIC only sends serial (UART, I2C or SPI) commands<br>\* Uses only 1 or 2 PIC pins instead of 6+<br>\* Contrast and backlight are set in software, so no extra components are needed | \* Nearly 5 times the cost of Option 1<br>\* Adds a second microcontroller whose firmware we do not control<br>\* A UART connection would compete with the UART lines the bus master already uses for the team network<br>\* Lower stock (under 200) |
 
 **Choice:** Option 1: Newhaven NHD-0216K1Z-NSW-BBW-L
 
-**Rationale:** The PIC18F57Q43 has plenty of spare digital I/O, so the 6 pins a parallel LCD needs in 4-bit mode are not a real constraint. That removes the main advantage of the SerLCD, which costs nearly five times as much and could conflict with the UART lines used for the team bus. Between the two parallel displays, the Newhaven part is less expensive, accepts a wider supply range, and has a more complete datasheet. Its contrast potentiometer and backlight resistor are passive parts that add very little cost.
+**Rationale:** The PIC18F57Q43 has plenty of spare digital I/O, so the 6 pins a parallel LCD needs in 4-bit mode are not a real constraint. That removes the main advantage of the SerLCD, which costs nearly five times as much and could conflict with the UART lines used for the team bus. Between the two parallel displays, the Newhaven part is less expensive, accepts a wider supply range, and has a more complete datasheet. Its backlight has a built-in series resistor, and its contrast voltage comes from a microcontroller pin through a resistor and capacitor, so the parts it needs around it cost very little.
 
 ### How the Selections Meet the Product Requirements
 
@@ -58,16 +58,17 @@ These are the microcontroller pins used by the parts selected above and by the r
 
 | PIC18F57Q43 Pin | Net | Peripheral (MCC) | Direction |
 | --- | --- | --- | --- |
-| RC2 / RC3 | C1_UART_TX / C1_UART_RX | UART1 TX / RX (Connector C1, J6) | Out / In |
-| RA3 / RA4 | C2_UART_TX / C2_UART_RX | UART2 TX / RX (Connector C2, J1) | Out / In |
-| RD0 / RD1 | C3_UART_TX / C3_UART_RX | UART3 TX / RX (Connector C3, J13) | Out / In |
-| RF0 / RF1 | C4_UART_TX / C4_UART_RX | UART4 TX / RX (Connector C4, J14) | Out / In |
-| RC5, RC7, RD3, RF2 | C1–C4_ALERT | GPIO input, interrupt-on-change | In |
-| RB5 | ESTOP | GPIO input, interrupt-on-change | In |
+| RC2 / RC3 → RC4 | C1_UART_TX / C1_UART_RX | UART1 TX / RX (Connector C1, J6). As built, RX moved to RC4 (see Schematic page, Board Rework) | Out / In |
+| RA3 / RA4 | C2_UART_TX / C2_UART_RX | UART3 TX / RX (Connector C2, J1) | Out / In |
+| RD0 / RD1 | C3_UART_TX / C3_UART_RX | UART4 TX / RX (Connector C3, J13) | Out / In |
+| RF0 / RF1 | C4_UART_TX / C4_UART_RX | UART5 TX / RX (Connector C4, J14) | Out / In |
+| RC5, RC7, RD3, RF2 | C1–C4_ALERT | GPIO input, TTL input level | In |
+| RB5 | ESTOP | GPIO input, TTL input level | In |
 | RB0–RB3 | DB4–DB7 | GPIO output (LCD data, 4-bit) | Out |
 | RC6 / RD4 | LCD_E / LCD_RS | GPIO output (LCD control) | Out |
-| RA2 | LCD_CONTRAST | PWM output, RC-filtered to LCD V0 | Out |
-| RA0, RD6, RD7, RF7, RF6 | STATUS_LED, BOARD_1–4_LED | GPIO output | Out |
+| RA2 | LCD_CONTRAST | GPIO output, held low for full contrast; drives LCD V0 through R12/C5 | Out |
+| RA0, RD6, RD7, RF6 | STATUS_LED, BOARD_1, 2, 4_LED | GPIO output | Out |
+| RF7 | BOARD_3_LED | GPIO output, or CCP1 PWM through PPS to make the LED "breathe" | Out |
 | RF5 | DEBUGGING_PB | GPIO input | In |
 | RF4, RE1, RE0, RC1 | DEBUGGING_PIN1–4 | GPIO output (debug timing) | Out |
-| RA1, RA5–RA7, RC0, RC4, RD2, RD5, RE2 | SPARE_GPIO J16–J24 | Not used | — |
+| RA1, RA5–RA7, RC0, RD2, RD5, RE2 | SPARE_GPIO J16–J23 | Not used | — |
