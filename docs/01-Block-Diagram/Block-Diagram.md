@@ -19,9 +19,10 @@ The board is the **hub** of the team's hub-and-spoke design. It has one dedicate
 The first version of this diagram showed the board powered from a PC USB port. It had no display, and it did not show the protection parts. Rev 2 matches the current schematic and the Component Selection page:
 
 * **Power:** USB power was replaced by a **9 V wall supply** feeding a barrel jack, a 500 mA fuse, a reverse-polarity diode and an **L7805CV** 5 V linear regulator. The course requires a linear regulator, and the team's requirement 2.17 calls for a 9 V input.
-* **User interface:** a **16×2 character LCD** was added. It uses a 4-bit parallel interface, with contrast set by PWM through an RC filter. Indicator LEDs were also added: one status LED and one LED for each node.
+* **User interface:** a **16×2 character LCD** was added. It uses a 4-bit parallel interface, and its contrast is set from microcontroller pin RA2 through an RC network instead of a trim pot. Indicator LEDs were also added: one status LED and one LED for each node.
 * **Safety and debugging:** the diagram now shows the E-Stop button and how the shared E-STOP line reaches every connector. It also shows the debug push-button and the four debug test pins.
 * **Connectors:** each teammate connector is now labelled with its PIC pins and the 8-pin ribbon pinout used by the whole team.
+* **As-built rework:** J6's RX line did not connect, so UART1 receive was moved from RC3 to RC4. The [Schematic](../04-Schematic/schematic.md) page explains the change.
 
 ## Design Decisions
 
