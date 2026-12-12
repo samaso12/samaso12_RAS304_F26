@@ -1,0 +1,1727 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+
+<meta name="robots" content="nofollow">
+
+
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://ras-embedded-systems.github.io/RAS304DataSheetTemplate/07-Microcontroller-Code/Microcontroller-Code/">
+      
+      
+        <link rel="prev" href="../../06-PCB%20Design/PCB-Design/">
+      
+      
+        <link rel="next" href="../../Appendix/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../static/logo304.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+            
+
+    
+
+    
+      
+        <title>Microcontroller Code - RAS 304 Sakiya's Data Sheet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+
+
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#overview" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="RAS 304 Sakiya's Data Sheet" class="md-header__button md-logo" aria-label="RAS 304 Sakiya's Data Sheet" data-md-component="logo">
+      
+  <img src="../../static/logo304.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RAS 304 Sakiya's Data Sheet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Microcontroller Code
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ras-embedded-systems/RAS304DataSheetTemplate" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Welcome
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../01-Block-Diagram/Block-Diagram/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  01 Block Diagram
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../02-Component-Selection/Component-Selection/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  02 Component Selection
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../03-BOM/BOM/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  03 BOM
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../04-Schematic/schematic/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  04 Schematic
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../05-Power-Budget/Power-Budget/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  05 Power Budget
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../06-PCB%20Design/PCB-Design/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  06 PCB Design
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+    
+  
+  07 Microcontroller Code
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Appendix/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Appendix
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RAS 304 Sakiya's Data Sheet" class="md-nav__button md-logo" aria-label="RAS 304 Sakiya's Data Sheet" data-md-component="logo">
+      
+  <img src="../../static/logo304.svg" alt="logo">
+
+    </a>
+    RAS 304 Sakiya's Data Sheet
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ras-embedded-systems/RAS304DataSheetTemplate" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../01-Block-Diagram/Block-Diagram/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 Block Diagram
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../02-Component-Selection/Component-Selection/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 Component Selection
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../03-BOM/BOM/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 BOM
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../04-Schematic/schematic/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 Schematic
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../05-Power-Budget/Power-Budget/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 Power Budget
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../06-PCB%20Design/PCB-Design/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 PCB Design
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 Microcontroller Code
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    07 Microcontroller Code
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Microcontroller Code
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Microcontroller Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-code-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the Code Does
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What the Code Does">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#messages-from-the-teammate-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Messages from the teammate nodes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#automatic-baud-rate-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automatic baud-rate detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interfacing-with-33-v-boards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interfacing with 3.3 V boards
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lcd-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LCD driver
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pin-and-peripheral-configuration-mcc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pin and Peripheral Configuration (MCC)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings-for-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings for Testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-the-code-to-verify-the-hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the Code to Verify the Hardware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#board-rework-handled-in-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Board Rework Handled in Firmware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Appendix/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-code-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the Code Does
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What the Code Does">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#messages-from-the-teammate-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Messages from the teammate nodes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#automatic-baud-rate-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automatic baud-rate detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interfacing-with-33-v-boards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interfacing with 3.3 V boards
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lcd-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LCD driver
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pin-and-peripheral-configuration-mcc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pin and Peripheral Configuration (MCC)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings-for-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings for Testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-the-code-to-verify-the-hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the Code to Verify the Hardware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#board-rework-handled-in-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Board Rework Handled in Firmware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation">
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Welcome
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    07 Microcontroller Code
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/ras-embedded-systems/RAS304DataSheetTemplate/edit/main/docs/07-Microcontroller-Code/Microcontroller-Code.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
+    </a>
+  
+  
+
+
+  <h1>Microcontroller Code</h1>
+
+<h2 id="overview">Overview</h2>
+<p>This page holds the firmware used to verify the <strong>Bus Master &amp; UI Node (Board 1)</strong> hardware. The code runs on the PIC18F57Q43 Curiosity Nano. It was written in MPLAB X with the XC8 compiler (v3.10), and the peripheral drivers were generated with MCC. The system clock is the 64 MHz internal oscillator.</p>
+<p>The firmware tests every subsystem on the board:</p>
+<ul>
+<li><strong>Four UARTs:</strong> receive messages from the teammate nodes.</li>
+<li><strong>ALERT lines and E-Stop:</strong> read as hardware inputs.</li>
+<li><strong>16×2 LCD:</strong> shows the live system status.</li>
+<li><strong>Five LEDs:</strong> show the state of each node.</li>
+<li><strong>Debug push-button:</strong> switches the LCD to a status screen.</li>
+</ul>
+<p><strong>Download the MPLAB X project (packaged with MPLAB X's Package command): <a href="../RAS304_TEAM_104_MPLABX.zip">RAS304_TEAM_104_MPLABX.zip</a></strong></p>
+<h2 id="what-the-code-does">What the Code Does</h2>
+<h3 id="main-loop">Main loop</h3>
+<ol>
+<li><strong>E-Stop has priority.</strong> If the E-STOP line (RB5) is low, the firmware turns off all LEDs and shows <code>!!! E-STOP !!!</code> / <code>SYSTEM STOPPED</code> on the LCD. It holds that state, while still receiving UART data, until the button is released.</li>
+<li><strong>Receive from all four nodes.</strong> The four UARTs are polled continuously. The PIC18F57Q43 UART buffers only 2 bytes and stops after an overflow, so the firmware also keeps polling during anything slow, such as LCD writes or debounce delays.</li>
+<li><strong>Combine the alerts.</strong> Each node's alert is true if it reported an alert over UART <strong>or</strong> pulled its ALERT line low. The ALERT lines have 10 kΩ pull-ups, so they are active-low.</li>
+<li><strong>Update the LEDs and the LCD.</strong> The LCD redraws at most 10 times a second when new data arrives, and every 250 ms otherwise, so a node that stops talking shows <code>----</code>.</li>
+</ol>
+<h3 id="messages-from-the-teammate-nodes">Messages from the teammate nodes</h3>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Message it sends</th>
+<th>What the hub does with it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grip actuation (motor)</td>
+<td><code>FORWARD 50%</code>, <code>REVERSE 100%</code>, <code>STOPPED</code> (every 2 s)</td>
+<td>LCD shows <code>M:FWD50</code> / <code>M:REV100</code> / <code>M:STOP</code>. BOARD_1_LED flashes at about 4 Hz while the motor runs</td>
+</tr>
+<tr>
+<td>Force sensing</td>
+<td><code>F:&lt;0–4095&gt;</code> (10 Hz)</td>
+<td>LCD shows <code>F:2048</code>. BOARD_2_LED turns on when the reading is 800 or more</td>
+</tr>
+<tr>
+<td>Slip (accelerometer)</td>
+<td><code>shake detected, level=&lt;mg&gt;</code> (every 250 ms while shaking, 9600 baud)</td>
+<td>LCD shows <code>SLIP! 1234 mg</code>. BOARD_3_LED turns on</td>
+</tr>
+<tr>
+<td>IR proximity</td>
+<td><code>OBJECT DETECTED</code> / <code>OBJECT CLEARED</code> (115200 baud, on change only)</td>
+<td>BOARD_3_LED fades in and out ("breathes") using CCP1 PWM routed to RF7 with PPS</td>
+</tr>
+</tbody>
+</table>
+<p>Each message is recognized by its <strong>content</strong>, so a node can be plugged into any connector. The original <code>KEY:VALUE</code> protocol (<code>M:F</code>, <code>F:&lt;n&gt;</code>, <code>A:1</code>, <code>T:&lt;text&gt;</code> and so on) is also still accepted.</p>
+<h3 id="automatic-baud-rate-detection">Automatic baud-rate detection</h3>
+<p>The teammate boards do not all use the same baud rate. Each UART starts at 9600 baud. If bytes arrive but no valid message is decoded within 2.5 s, the firmware tries the next rate in this order: 9600, 115200, 19200, 38400, 57600. It locks onto the first rate that produces a valid message. After 3 s of silence an unlocked UART returns to 9600. UART1, which carries the IR board, is fixed at 115200 because that board only sends when its state changes.</p>
+<h3 id="interfacing-with-33-v-boards">Interfacing with 3.3 V boards</h3>
+<p>All inputs that come from other boards are set to <strong>TTL input levels</strong>: the four RX pins, the four ALERT lines and E-STOP. A 3.3 V teammate board can then drive the 5 V hub reliably. The four RX pins also have weak pull-ups enabled, so an unplugged RX line idles high instead of producing junk bytes.</p>
+<h3 id="lcd-driver">LCD driver</h3>
+<p>The LCD runs in 4-bit mode on RB0–RB3 (DB4–DB7), with E on RC6 and RS on RD4. R/W is tied to ground, so the driver sends each byte as two nibbles and then waits a fixed delay instead of reading the busy flag. RA2 is held low, which gives full contrast on V0.</p>
+<h2 id="pin-and-peripheral-configuration-mcc">Pin and Peripheral Configuration (MCC)</h2>
+<table>
+<thead>
+<tr>
+<th>Peripheral</th>
+<th>Pins</th>
+<th>Connector / Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UART1</td>
+<td>TX RC2, RX <strong>RC4</strong> (moved by PPS from RC3; see rework notes below)</td>
+<td>C1 (J6); IR board as built</td>
+</tr>
+<tr>
+<td>UART3</td>
+<td>TX RA3, RX RA4</td>
+<td>C2 (J1)</td>
+</tr>
+<tr>
+<td>UART4</td>
+<td>TX RD0, RX RD1</td>
+<td>C3 (J13)</td>
+</tr>
+<tr>
+<td>UART5</td>
+<td>TX RF0, RX RF1</td>
+<td>C4 (J14); motor board as built</td>
+</tr>
+<tr>
+<td>GPIO in (TTL)</td>
+<td>RC5, RC7, RD3, RF2</td>
+<td>C1–C4 ALERT (active-low)</td>
+</tr>
+<tr>
+<td>GPIO in (TTL)</td>
+<td>RB5</td>
+<td>E-STOP (active-low)</td>
+</tr>
+<tr>
+<td>GPIO in</td>
+<td>RF5</td>
+<td>Debug push-button (active-low)</td>
+</tr>
+<tr>
+<td>GPIO out</td>
+<td>RB0–RB3, RC6, RD4, RA2</td>
+<td>LCD data, E, RS, contrast</td>
+</tr>
+<tr>
+<td>GPIO out</td>
+<td>RA0, RD6, RD7, RF6</td>
+<td>Status LED, Board 1, 2, 4 LEDs</td>
+</tr>
+<tr>
+<td>CCP1 PWM / GPIO</td>
+<td>RF7</td>
+<td>Board 3 LED ("breathing")</td>
+</tr>
+<tr>
+<td>TMR0</td>
+<td>—</td>
+<td>Free-running millisecond timebase (polled)</td>
+</tr>
+<tr>
+<td>TMR2</td>
+<td>—</td>
+<td>CCP1 PWM period (about 3.9 kHz, 10-bit duty)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="settings-for-testing">Settings for Testing</h2>
+<p><code>main.c</code> has compile-time switches near the top for bench testing without the teammates' boards:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TEST_MODE</code></td>
+<td>0 normal · 1 UART loopback · 2 inject</td>
+<td>Mode 1 sends test messages out of each TX pin. Jumper each TX pin to its RX pin to test the real receive path. Mode 2 feeds the test messages straight to the parser, with no wiring. In both test modes, each press of the debug button sends the next test message.</td>
+</tr>
+<tr>
+<td><code>DIAG_MODE</code></td>
+<td>0 / 1</td>
+<td>Shows the raw UART traffic from one board on the LCD: the byte count, the number of framing errors and the last 5 bytes in hex</td>
+</tr>
+<tr>
+<td><code>AUTO_BAUD</code></td>
+<td>0 / 1</td>
+<td>Turns automatic baud-rate detection on or off</td>
+</tr>
+<tr>
+<td><code>MOTOR_RX_ON_J24</code>, <code>MOTOR_CH</code>, <code>IR_CH</code></td>
+<td>—</td>
+<td>Select which UART each node uses on the reworked board</td>
+</tr>
+</tbody>
+</table>
+<h2 id="using-the-code-to-verify-the-hardware">Using the Code to Verify the Hardware</h2>
+<table>
+<thead>
+<tr>
+<th>Hardware check</th>
+<th>How to check it with this firmware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontroller programmability</td>
+<td>The project builds in MPLAB X and is programmed over USB through the Curiosity Nano's on-board debugger</td>
+</tr>
+<tr>
+<td>LCD (DS1)</td>
+<td>The main screen shows live force, motor and slip readings</td>
+</tr>
+<tr>
+<td>LEDs (D1–D5)</td>
+<td>Each LED lights for its node's alert, the motor LED flashes and the IR LED fades in and out</td>
+</tr>
+<tr>
+<td>E-Stop (SW1)</td>
+<td>Pressing it immediately shows the E-STOP screen and turns off the LEDs</td>
+</tr>
+<tr>
+<td>Debug button (SW2)</td>
+<td>Pressing it shows the <code>DEBUG STATUS</code> screen with <code>ALERT DETECTED</code> or <code>NO ALERTS</code></td>
+</tr>
+<tr>
+<td>ALERT lines (C1–C4, pin 4)</td>
+<td>Grounding pin 4 of any connector lights that node's LED and the status LED</td>
+</tr>
+<tr>
+<td>UART links (C1–C4, pins 1–2)</td>
+<td><code>TEST_MODE 1</code> loopback on each connector, then live messages from the teammates' boards</td>
+</tr>
+<tr>
+<td>Ribbon ground (pin 8)</td>
+<td>Use a multimeter to check continuity from pin 8 of each connector to board ground</td>
+</tr>
+</tbody>
+</table>
+<h2 id="board-rework-handled-in-firmware">Board Rework Handled in Firmware</h2>
+<ul>
+<li><strong>J6 pin 2 (RC3) does not connect.</strong> UART1 RX was moved to RC4 with PPS (<code>U1RXPPS = 0x14</code>). RC4 is on the spare header J24.</li>
+<li><strong>J24 also had a bad connection.</strong> The IR board's TX wire is soldered straight to the RC4 pin on the Curiosity Nano.</li>
+<li><strong>The motor board is wired to Connector C4 (UART5, RX = RF1).</strong> RF1 is also the Curiosity Nano's USB virtual COM port line, so the USB serial terminal should not be used while the motor board is connected.</li>
+</ul>
+<p>The hardware changes are also recorded on the <a href="../../04-Schematic/schematic/">Schematic</a> page.</p>
+<h2 id="known-limitations">Known Limitations</h2>
+<ul>
+<li>The force alert threshold (800 counts) is a placeholder until the team agrees on a final value.</li>
+<li>The ALERT lines and E-STOP are polled in the main loop instead of using interrupts. Polling is fast enough here because the loop never blocks.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="../../06-PCB%20Design/PCB-Design/" class="md-footer__link md-footer__link--prev" aria-label="Previous: PCB Design">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                PCB Design
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../Appendix/" class="md-footer__link md-footer__link--next" aria-label="Next: Appendix - Main Page">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Appendix - Main Page
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025 team-name-here
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="/2025_fall" target="_blank" rel="noopener" title="2023 Site" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M64 48h112v88c0 39.8 32.2 72 72 72h88v240c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16m160 19.9 92.1 92.1H248c-13.3 0-24-10.7-24-24zM64 0C28.7 0 0 28.7 0 64v384c0 35.3 28.7 64 64 64h256c35.3 0 64-28.7 64-64V186.5c0-17-6.7-33.3-18.7-45.3L242.7 18.7C230.7 6.7 214.5 0 197.5 0zm106.2 295.6c8.6-10.1 7.5-25.2-2.6-33.8s-25.2-7.5-33.8 2.6l-48 56c-7.7 9-7.7 22.2 0 31.2l48 56c8.6 10.1 23.8 11.2 33.8 2.6s11.2-23.8 2.6-33.8L135.6 336zm80-31.2c-8.6-10.1-23.8-11.2-33.8-2.6s-11.2 23.8-2.6 33.8l34.6 40.4-34.6 40.4c-8.6 10.1-7.5 25.2 2.6 33.8s25.2 7.5 33.8-2.6l48-56c7.7-9 7.7-22.2 0-31.2z"></path></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "toc.follow", "navigation.top", "navigation.path", "navigation.indexes", "navigation.prune", "content.action.edit", "navigation.footer"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
