@@ -890,6 +890,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#board-rework-as-built" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Board Rework (As Built)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-the-design-meets-the-requirements" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1309,6 +1320,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#board-rework-as-built" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Board Rework (As Built)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-the-design-meets-the-requirements" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1432,12 +1454,12 @@
 <h3 id="emergency-stop-sw1-r1-tp2">Emergency Stop (SW1, R1, TP2)</h3>
 <p>SW1 pulls the shared <strong>E-STOP</strong> net low through a 10 kΩ pull-up (R1). The net is read by RB5 and also wired to pin 3 of every teammate connector. Every node therefore sees an emergency stop at the same moment, in hardware, even if the hub's firmware has stopped running. This is the team's "hardwired safety line" design decision, and it supports requirements 2.4 and 6.9 (enforced limits to prevent motor burnout).</p>
 <h3 id="status-led-output-d1d5-r2-r4-r6-r8-r9">Status LED Output (D1–D5, R2, R4, R6, R8, R9)</h3>
-<p>Each LED is driven straight from a PIC pin through a 220 Ω resistor, which limits the current to 15 mA or less. That is well within the pin's drive rating. The white LED (D1) shows system status, and D2–D5 show the state of each teammate node. A user can see at a glance which node has failed, which supports requirement 1.1 (feedback to the user).</p>
+<p>Each LED is driven straight from a PIC pin through a 220 Ω resistor, which limits the current to 15 mA or less. That is well within the pin's drive rating. BOARD_3_LED (RF7) can also be switched over to the CCP1 PWM output using Peripheral Pin Select, so it can fade in and out ("breathe"). The white LED (D1) shows system status, and D2–D5 show the state of each teammate node. A user can see at a glance which node has failed, which supports requirement 1.1 (feedback to the user).</p>
 <h3 id="162-character-lcd-ds1-nhd-0216k1z-nsw-bbw-l">16×2 Character LCD (DS1, NHD-0216K1Z-NSW-BBW-L)</h3>
 <ul>
 <li><strong>4-bit parallel interface:</strong> DB4–DB7 connect to RB0–RB3, E to RC6 and RS to RD4. DB0–DB3 are not connected. Using 4-bit mode saves four pins compared with 8-bit mode.</li>
 <li><strong>R/W is tied to GND:</strong> the display is write-only. The firmware waits a fixed delay after each command instead of reading the busy flag, which saves another pin.</li>
-<li><strong>Contrast is set by PWM instead of a trim pot:</strong> RA2 outputs PWM through R12 (1 kΩ) into C5 (0.1 µF). This RC low-pass filter turns the PWM into a steady DC voltage on V0, so the contrast can be adjusted in firmware. Nothing has to be adjusted by hand on the board.</li>
+<li><strong>Contrast is set from a microcontroller pin instead of a trim pot:</strong> RA2 drives V0 through R12 (1 kΩ), with C5 (0.1 µF) to filter noise. The current firmware holds RA2 low, which gives full contrast. Because R12 and C5 form a low-pass filter, RA2 could later output PWM to adjust the contrast in firmware. Nothing has to be adjusted by hand on the board.</li>
 <li><strong>Backlight:</strong> pins 15/16 connect to +5 V and GND. The module has a built-in series resistor, so no external resistor is needed.</li>
 <li><strong>C4 (0.1 µF):</strong> decouples the LCD's supply. TP3 and TP10 provide probe points.</li>
 </ul>
@@ -1457,25 +1479,25 @@
 <tr>
 <td>RC2 / RC3</td>
 <td>C1_UART_TX / C1_UART_RX</td>
-<td>UART to Connector C1 (J6)</td>
+<td>UART1 to Connector C1 (J6). As built, RX is RC4 (see Board Rework)</td>
 <td>Out / In</td>
 </tr>
 <tr>
 <td>RA3 / RA4</td>
 <td>C2_UART_TX / C2_UART_RX</td>
-<td>UART to Connector C2 (J1)</td>
+<td>UART3 to Connector C2 (J1)</td>
 <td>Out / In</td>
 </tr>
 <tr>
 <td>RD0 / RD1</td>
 <td>C3_UART_TX / C3_UART_RX</td>
-<td>UART to Connector C3 (J13)</td>
+<td>UART4 to Connector C3 (J13)</td>
 <td>Out / In</td>
 </tr>
 <tr>
 <td>RF0 / RF1</td>
 <td>C4_UART_TX / C4_UART_RX</td>
-<td>UART to Connector C4 (J14)</td>
+<td>UART5 to Connector C4 (J14)</td>
 <td>Out / In</td>
 </tr>
 <tr>
@@ -1505,8 +1527,8 @@
 <tr>
 <td>RA2</td>
 <td>LCD_CONTRAST</td>
-<td>PWM to RC filter, then LCD V0</td>
-<td>Out (PWM)</td>
+<td>LCD V0 through R12/C5 (held low for full contrast)</td>
+<td>Out</td>
 </tr>
 <tr>
 <td>RA0</td>
@@ -1517,7 +1539,7 @@
 <tr>
 <td>RD6, RD7, RF7, RF6</td>
 <td>BOARD_1–4_LED</td>
-<td>Node status LEDs (D2–D5)</td>
+<td>Node status LEDs (D2–D5); RF7 can also be CCP1 PWM</td>
 <td>Out</td>
 </tr>
 <tr>
@@ -1533,10 +1555,16 @@
 <td>Out</td>
 </tr>
 <tr>
-<td>RA1, RA5, RA6, RA7, RC0, RC4, RD2, RD5, RE2</td>
-<td>SPARE_GPIO J16–J24</td>
+<td>RA1, RA5, RA6, RA7, RC0, RD2, RD5, RE2</td>
+<td>SPARE_GPIO J16–J23</td>
 <td>Spare, broken out to headers</td>
 <td>—</td>
+</tr>
+<tr>
+<td>RC4</td>
+<td>SPARE_GPIO J24</td>
+<td>As built: UART1 RX (see Board Rework)</td>
+<td>In</td>
 </tr>
 <tr>
 <td>VTG</td>
@@ -1552,6 +1580,13 @@
 </tr>
 </tbody>
 </table>
+<h2 id="board-rework-as-built">Board Rework (As Built)</h2>
+<p>Two problems were found while testing the manufactured board. Both were fixed without making a new PCB:</p>
+<ul>
+<li><strong>J6 pin 2 (C1_UART_RX, RC3) does not connect.</strong> UART1's receive input was moved to <strong>RC4</strong> with Peripheral Pin Select (<code>U1RXPPS = 0x14</code>). RC4 is brought out on the spare-GPIO header J24.</li>
+<li><strong>J24 also had a bad connection.</strong> The incoming TX wire is soldered straight to the RC4 pin on the Curiosity Nano instead. The IR proximity board now uses this path, at 115200 baud.</li>
+</ul>
+<p>Because of this, the motor (grip actuation) board is connected to <strong>Connector C4 (UART5, RX = RF1)</strong>. The firmware recognizes each board by the content of its messages, so the boards do not have to be plugged into specific ports. The KiCad schematic still shows the original routing. The changes are recorded here and in the <a href="../../07-Microcontroller-Code/Microcontroller-Code/">Microcontroller Code</a> page.</p>
 <h2 id="how-the-design-meets-the-requirements">How the Design Meets the Requirements</h2>
 <table>
 <thead>
