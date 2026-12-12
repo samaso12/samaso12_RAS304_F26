@@ -45,8 +45,8 @@
 <text x="830.0" y="466" font-size="14" text-anchor="middle" fill="#37474f">Powered through VTG from +5 V</text>
 <text x="830.0" y="484" font-size="14" text-anchor="middle" fill="#37474f">(VOFF jumper J9 disables on-board regulator)</text>
 <text x="830.0" y="502" font-size="14" text-anchor="middle" fill="#37474f"></text>
-<text x="830.0" y="520" font-size="14" text-anchor="middle" fill="#37474f">4 × UART (one per teammate node)</text>
-<text x="830.0" y="538" font-size="14" text-anchor="middle" fill="#37474f">LCD: 4-bit parallel + PWM contrast</text>
+<text x="830.0" y="520" font-size="14" text-anchor="middle" fill="#37474f">UART1/3/4/5 (one per teammate node)</text>
+<text x="830.0" y="538" font-size="14" text-anchor="middle" fill="#37474f">LCD: 4-bit parallel + RA2 contrast</text>
 <text x="830.0" y="556" font-size="14" text-anchor="middle" fill="#37474f">GPIO: 5 LEDs, E-Stop, debug button</text>
 <text x="830.0" y="574" font-size="14" text-anchor="middle" fill="#37474f">Debug test pins: RF4, RE1, RE0, RC1</text>
 <text x="830.0" y="592" font-size="14" text-anchor="middle" fill="#37474f">Spare GPIO broken out: J16–J24</text>
@@ -78,7 +78,7 @@
 <text x="1119.0" y="405" font-size="12.5" fill="#1565c0" text-anchor="middle">DB4–DB7: RB0–RB3</text>
 <text x="1119.0" y="421" font-size="12.5" fill="#1565c0" text-anchor="middle">E: RC6 · RS: RD4</text>
 <rect x="1080" y="520" width="220" height="60" rx="8" fill="#fafafa" stroke="#263238" stroke-width="2"/>
-<text x="1190.0" y="544" font-size="14" font-weight="bold" text-anchor="middle">RC filter (PWM → DC)</text>
+<text x="1190.0" y="544" font-size="14" font-weight="bold" text-anchor="middle">Contrast network</text>
 <text x="1190.0" y="566" font-size="12.5" text-anchor="middle" fill="#37474f">R12 1 kΩ + C5 0.1 µF</text>
 <line x1="1040" y1="550" x2="1078" y2="550" stroke="#1565c0" stroke-width="2.5" marker-end="url(#a1565c0)"/>
 <text x="1059.0" y="540" font-size="12" fill="#1565c0" text-anchor="middle">RA2</text>
@@ -101,7 +101,7 @@
 <text x="460.0" y="989" font-size="12" text-anchor="middle" fill="#37474f">1 TX · 2 RX · 3 E-STOP · 4 ALERT · 8 GND</text>
 <text x="460.0" y="1007" font-size="12" text-anchor="middle" fill="#37474f">pins 5–7 spare</text>
 <line x1="460.0" y1="923" x2="460.0" y2="842" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#a2e7d32)" marker-start="url(#s2e7d32)"/>
-<text x="468.0" y="870" font-size="12.5" fill="#2e7d32">UART TX/RX: RC2 / RC3</text>
+<text x="468.0" y="870" font-size="12.5" fill="#2e7d32">UART TX/RX: RC2 / RC4*</text>
 <text x="468.0" y="886" font-size="12.5" fill="#2e7d32">ALERT in: RC5 · E-STOP: shared line</text>
 <rect x="640" y="925" width="300" height="100" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
 <text x="790.0" y="949" font-size="16" font-weight="bold" text-anchor="middle">Connector C2 · J1</text>
@@ -127,7 +127,7 @@
 <line x1="1450.0" y1="923" x2="1450.0" y2="842" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#a2e7d32)" marker-start="url(#s2e7d32)"/>
 <text x="1458.0" y="870" font-size="12.5" fill="#2e7d32">UART TX/RX: RF0 / RF1</text>
 <text x="1458.0" y="886" font-size="12.5" fill="#2e7d32">ALERT in: RF2 · E-STOP: shared line</text>
-<text x="850.0" y="1070" font-size="14" text-anchor="middle" fill="#2e7d32">Hub-and-spoke: one dedicated UART per teammate node (Boards 2–5). Each node is self-powered; no power crosses the ribbon cable.</text>
+<text x="850.0" y="1070" font-size="14" text-anchor="middle" fill="#2e7d32">Hub-and-spoke: one dedicated UART per teammate node (Boards 2–5). Each node is self-powered. *As built: C1 RX moved RC3→RC4.</text>
 <text x="30" y="320" font-size="15" font-weight="bold">Legend</text>
 <line x1="30" y1="345" x2="70" y2="345" stroke="#c62828" stroke-width="3"/>
 <text x="78" y="350" font-size="13">Power</text>
