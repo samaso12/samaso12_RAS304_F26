@@ -8,7 +8,25 @@ This PCB is the **Bus Master & UI Node (Board 1)** of Team 104's force-sensing g
 
 ![PCB layout for the Bus Master and UI Node](Screenshot 2026-11-24 114751.png)
 
-**Figure 1:** Front of the PCB layout as manufactured.
+**Figure 1:** Front of the PCB layout in KiCad, as manufactured.
+
+## Manufactured PCB
+
+### Before Assembly
+
+| Front (raw PCB) | Back (raw PCB) |
+| --- | --- |
+| ![Raw PCB, front](PCB-Raw-Front.jpg) | ![Raw PCB, back](PCB-Raw-Back.jpg) |
+
+**Figure 2:** The bare board as received from the manufacturer, before any parts were soldered. The board name `SM_TEAM104` is printed on the silkscreen next to the LCD footprint.
+
+### After Soldering and Testing
+
+| Front (assembled) | Back (assembled) |
+| --- | --- |
+| ![Assembled PCB, front](PCB-Final-Front.jpg) | ![Assembled PCB, back](PCB-Final-Back.jpg) |
+
+**Figure 3:** The finished board after soldering and testing. It carries the Curiosity Nano (U1), the 16×2 LCD (DS1), the five indicator LEDs, the E-Stop and debug buttons, the four keyed ribbon connectors, the barrel jack, the fuse holder and the L7805 regulator.
 
 ## Changes Made After Manufacturing
 
