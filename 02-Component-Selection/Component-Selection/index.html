@@ -709,6 +709,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#final-major-components-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Major Components (Summary)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#power-source-wall-supply-subsystem-bus-master-ui-node" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1271,6 +1282,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#final-major-components-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Major Components (Summary)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#power-source-wall-supply-subsystem-bus-master-ui-node" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1407,6 +1429,54 @@
 
 <h2 id="component-selection">Component Selection</h2>
 <p>This page compares candidate parts for each major component of my subsystem, the <strong>Bus Master &amp; UI Node</strong> (PIC18F57Q43 Curiosity Nano) for Team 104's force-sensing gripper. The microcontroller was selected for us and is not compared here. All prices are DigiKey single-unit prices at the time of writing.</p>
+<h3 id="final-major-components-summary">Final Major Components (Summary)</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Final Part</th>
+<th>Manufacturer</th>
+<th>DigiKey #</th>
+<th>Unit Cost</th>
+<th>Why It Was Chosen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontroller (selected by the course)</td>
+<td>PIC18F57Q43 Curiosity Nano</td>
+<td>Microchip</td>
+<td>150-DM164150-ND</td>
+<td>$10.61</td>
+<td>Five UARTs for the four node links, plus USB programming</td>
+</tr>
+<tr>
+<td>Power source</td>
+<td>9 V 1 A wall adapter</td>
+<td>Adafruit (63)</td>
+<td>1528-63-ND</td>
+<td>$8.95</td>
+<td>Meets the 9 V input requirement and keeps regulator heat low</td>
+</tr>
+<tr>
+<td>5 V regulator</td>
+<td>L7805CV, TO-220</td>
+<td>STMicroelectronics</td>
+<td>497-1443-5-ND</td>
+<td>$1.28</td>
+<td>In stock in single quantities, 1.5 A rating, thorough datasheet</td>
+</tr>
+<tr>
+<td>User display</td>
+<td>NHD-0216K1Z-NSW-BBW-L 16×2 LCD</td>
+<td>Newhaven Display</td>
+<td>1548-NHD-0216K1Z-NSW-BBW-L-ND</td>
+<td>$7.44</td>
+<td>Least expensive, runs on 5 V, standard HD44780 command set</td>
+</tr>
+</tbody>
+</table>
+<p>The comparison tables below show how each choice was made.</p>
 <h3 id="power-source-wall-supply-subsystem-bus-master-ui-node">Power Source (Wall Supply) — <strong>Subsystem: Bus Master &amp; UI Node</strong></h3>
 <table>
 <thead>
