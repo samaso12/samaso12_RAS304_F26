@@ -29,7 +29,7 @@
 
     
       
-        <title>Individal Block Diagram - RAS 304 Sakiya's Data Sheet</title>
+        <title>Individual Block Diagram - RAS 304 Sakiya's Data Sheet</title>
       
     
     
@@ -127,7 +127,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Individal Block Diagram
+              Individual Block Diagram
             
           </span>
         </div>
@@ -534,7 +534,7 @@
   <span class="md-ellipsis">
     
   
-    Individal Block Diagram
+    Individual Block Diagram
   
 
     
@@ -552,7 +552,7 @@
   <span class="md-ellipsis">
     
   
-    Individal Block Diagram
+    Individual Block Diagram
   
 
     
@@ -591,6 +591,39 @@
     <span class="md-ellipsis">
       
         Block Diagram
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-changed-in-rev-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Changed in Rev 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resources
       
     </span>
   </a>
@@ -999,6 +1032,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#what-changed-in-rev-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Changed in Rev 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resources
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1072,12 +1138,35 @@
   
 
 
-  <h1>Individal Block Diagram</h1>
+  <h1>Individual Block Diagram</h1>
 
 <h2 id="overview">Overview</h2>
-<p>The purpose for having the block diagram are for power levels, sensor, actuator, team connections, and power source</p>
+<p>This block diagram shows the <strong>Bus Master &amp; UI Node (Board 1)</strong> of Team 104's force-sensing smart gripper. It shows how power enters and is regulated on the board, which microcontroller pins drive each peripheral, and how the board connects to the four teammate nodes (Boards 2–5).</p>
+<p>The board is the <strong>hub</strong> of the team's hub-and-spoke design. It has one dedicated UART link to each node, a hardwired E-Stop line that reaches every node, and an ALERT line back from each node. A 16×2 LCD and five LEDs show the user what the system is doing.</p>
 <h2 id="block-diagram">Block Diagram</h2>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../IndividualBlockDiagramSakiya.jpg" data-desc-position="bottom"><img alt="Indivial Block diagram " src="../IndividualBlockDiagramSakiya.jpg"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../Block-Diagram-Sakiya-Rev2.png" data-desc-position="bottom"><img alt="Individual block diagram for the Bus Master and UI Node, Rev 2" src="../Block-Diagram-Sakiya-Rev2.png"></a></p>
+<p><strong>Figure 1:</strong> Individual block diagram, Rev 2. The colors mark the signal types: power (red), digital I/O (blue) and UART links to the teammate nodes (green).</p>
+<h2 id="what-changed-in-rev-2">What Changed in Rev 2</h2>
+<p>The first version of this diagram showed the board powered from a PC USB port. It had no display, and it did not show the protection parts. Rev 2 matches the current schematic and the Component Selection page:</p>
+<ul>
+<li><strong>Power:</strong> USB power was replaced by a <strong>9 V wall supply</strong> feeding a barrel jack, a 500 mA fuse, a reverse-polarity diode and an <strong>L7805CV</strong> 5 V linear regulator. The course requires a linear regulator, and the team's requirement 2.17 calls for a 9 V input.</li>
+<li><strong>User interface:</strong> a <strong>16×2 character LCD</strong> was added. It uses a 4-bit parallel interface, with contrast set by PWM through an RC filter. Indicator LEDs were also added: one status LED and one LED for each node.</li>
+<li><strong>Safety and debugging:</strong> the diagram now shows the E-Stop button and how the shared E-STOP line reaches every connector. It also shows the debug push-button and the four debug test pins.</li>
+<li><strong>Connectors:</strong> each teammate connector is now labelled with its PIC pins and the 8-pin ribbon pinout used by the whole team.</li>
+</ul>
+<h2 id="design-decisions">Design Decisions</h2>
+<ul>
+<li><strong>One rail only.</strong> Every part on this board runs from 5 V, so a single regulator is enough. Using one rail keeps the parts count and the power budget simple (see the <a href="../../05-Power-Budget/Power-Budget/">Power Budget</a>).</li>
+<li><strong>A dedicated UART per node.</strong> The PIC18F57Q43 has five UARTs. Giving each node its own UART avoids the addressing and collision handling a shared bus would need, and each node can be developed and tested on its own.</li>
+<li><strong>Hardware safety lines.</strong> E-STOP and ALERT are plain wires, not serial messages. An emergency stop therefore reaches every node even if firmware has frozen.</li>
+<li><strong>Identical connectors.</strong> All four node ports use the same pinout, so any node can be plugged into any port, and a single cable design serves the whole team.</li>
+</ul>
+<h2 id="resources">Resources</h2>
+<ul>
+<li>Block diagram source files, zipped (the editable SVG and the Python script that generates it): <a href="../Block-Diagram-Source.zip">Block-Diagram-Source.zip</a></li>
+<li>Source SVG on its own: <a href="../Block-Diagram-Sakiya-Rev2.svg">Block-Diagram-Sakiya-Rev2.svg</a></li>
+<li>Previous version (Rev 1): <a href="../IndividualBlockDiagramSakiya.jpg">IndividualBlockDiagramSakiya.jpg</a></li>
+</ul>
 
 
 
