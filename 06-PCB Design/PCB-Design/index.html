@@ -884,10 +884,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#resouces" class="md-nav__link">
+  <a href="#changes-made-after-manufacturing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Resouces
+        Changes Made After Manufacturing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resources
       
     </span>
   </a>
@@ -1066,10 +1077,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#resouces" class="md-nav__link">
+  <a href="#changes-made-after-manufacturing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Resouces
+        Changes Made After Manufacturing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resources
       
     </span>
   </a>
@@ -1152,11 +1174,17 @@
   <h1>PCB Design</h1>
 
 <h2 id="overview">Overview</h2>
-<p>This PCB Design is designed to support the mod bus portion of the gripper end effector group project.</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../Screenshot%202026-11-24%20114751.png" data-desc-position="bottom"><img alt="Design" height:_300_="" src="../Screenshot%202026-11-24%20114751.png" style="" width:_350_=""></a>
-<strong>Figure 1:</strong> Showing the front of my PCB Design.</p>
-<h2 id="resouces">Resouces</h2>
-<p>The PCB layout as a PDF download is available <a href="../PCB_DESIGN.pdf"><em>here</em></a>, the Zip folder of the KiCad project <a href="schematicZip.zip"><em>here</em></a>, and the Zip folder of the Gerber and drill files <a href="../Mason_Sakiya_Team104.zip"><em>here</em></a>.</p>
+<p>This PCB is the <strong>Bus Master &amp; UI Node (Board 1)</strong> of Team 104's force-sensing gripper. It carries the PIC18F57Q43 Curiosity Nano, the 9 V input and 5 V regulator circuit, the 16×2 LCD, five indicator LEDs, the E-Stop and debug buttons, and four identical 8-pin ribbon connectors to the teammate nodes. The circuit is described on the <a href="../../04-Schematic/schematic/">Schematic</a> page.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../Screenshot%202026-11-24%20114751.png" data-desc-position="bottom"><img alt="PCB layout for the Bus Master and UI Node" src="../Screenshot%202026-11-24%20114751.png"></a></p>
+<p><strong>Figure 1:</strong> Front of the PCB layout as manufactured.</p>
+<h2 id="changes-made-after-manufacturing">Changes Made After Manufacturing</h2>
+<ul>
+<li><strong>J6 pin 2 (C1_UART_RX, RC3) does not connect.</strong> UART1 receive was moved to RC4 in firmware with Peripheral Pin Select. RC4 is on the spare-GPIO header J24.</li>
+<li><strong>J24 also had a bad connection.</strong> The incoming wire is soldered straight to the RC4 pin on the Curiosity Nano.</li>
+</ul>
+<p>The details are on the <a href="../../07-Microcontroller-Code/Microcontroller-Code/">Microcontroller Code</a> page.</p>
+<h2 id="resources">Resources</h2>
+<p>The PCB layout as a PDF download is available <a href="../PCB_DESIGN.pdf"><em>here</em></a>. The zip of the KiCad project (schematic and PCB) is <a href="../../04-Schematic/schematicZip.zip"><em>here</em></a>, and the zip of the Gerber and drill files is <a href="../Mason_Sakiya_Team104.zip"><em>here</em></a>.</p>
 
 
 
