@@ -675,6 +675,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#how-the-selections-meet-the-product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the Selections Meet the Product Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pin-assignments-mcc-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pin Assignments (MCC Configuration)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1050,6 +1072,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#how-the-selections-meet-the-product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the Selections Meet the Product Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pin-assignments-mcc-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pin Assignments (MCC Configuration)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1218,6 +1262,130 @@
 </tbody>
 </table>
 <p><strong>Choice:</strong> Option 1: Newhaven NHD-0216K1Z-NSW-BBW-L</p>
+<p><strong>Rationale:</strong> The PIC18F57Q43 has plenty of spare digital I/O, so the 6 pins a parallel LCD needs in 4-bit mode are not a real constraint. That removes the main advantage of the SerLCD, which costs nearly five times as much and could conflict with the UART lines used for the team bus. Between the two parallel displays, the Newhaven part is less expensive, accepts a wider supply range, and has a more complete datasheet. Its contrast potentiometer and backlight resistor are passive parts that add very little cost.</p>
+<h3 id="how-the-selections-meet-the-product-requirements">How the Selections Meet the Product Requirements</h3>
+<table>
+<thead>
+<tr>
+<th>Requirement (team Product Requirements)</th>
+<th>Selection that meets it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.17 A 5 V rail within 4.75–5.25 V from a 9 V input, at up to 1.5 A</td>
+<td>The 9 V Adafruit 63 supply feeding the L7805CV (specified for 4.8–5.2 V output, rated 1.5 A)</td>
+</tr>
+<tr>
+<td>6.4 Over-current protection that trips at 1.5 A or less</td>
+<td>The 500 mA fuse on the schematic, sized from the <a href="../../05-Power-Budget/Power-Budget/">Power Budget</a> (163.5 mA worst case with margin)</td>
+</tr>
+<tr>
+<td>1.1 The device gives feedback to the user</td>
+<td>The 16×2 Newhaven LCD shows status text, backed up by five indicator LEDs</td>
+</tr>
+<tr>
+<td>3.1, 4.3 Simple assembly and replacement of worn parts</td>
+<td>Everything chosen is through-hole or a plug-in module: a TO-220 regulator, an LCD on a 0.1" header and a barrel-jack supply</td>
+</tr>
+<tr>
+<td>5.1 Hardware cost stays within budget</td>
+<td>The lowest-cost option that met the specifications was chosen in every table: $8.95 supply, $1.28 regulator, $7.44 LCD</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pin-assignments-mcc-configuration">Pin Assignments (MCC Configuration)</h3>
+<p>These are the microcontroller pins used by the parts selected above and by the rest of the subsystem. The same table, with notes on each circuit, is on the <a href="../../04-Schematic/schematic/">Schematic</a> page.</p>
+<table>
+<thead>
+<tr>
+<th>PIC18F57Q43 Pin</th>
+<th>Net</th>
+<th>Peripheral (MCC)</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RC2 / RC3</td>
+<td>C1_UART_TX / C1_UART_RX</td>
+<td>UART1 TX / RX (Connector C1, J6)</td>
+<td>Out / In</td>
+</tr>
+<tr>
+<td>RA3 / RA4</td>
+<td>C2_UART_TX / C2_UART_RX</td>
+<td>UART2 TX / RX (Connector C2, J1)</td>
+<td>Out / In</td>
+</tr>
+<tr>
+<td>RD0 / RD1</td>
+<td>C3_UART_TX / C3_UART_RX</td>
+<td>UART3 TX / RX (Connector C3, J13)</td>
+<td>Out / In</td>
+</tr>
+<tr>
+<td>RF0 / RF1</td>
+<td>C4_UART_TX / C4_UART_RX</td>
+<td>UART4 TX / RX (Connector C4, J14)</td>
+<td>Out / In</td>
+</tr>
+<tr>
+<td>RC5, RC7, RD3, RF2</td>
+<td>C1–C4_ALERT</td>
+<td>GPIO input, interrupt-on-change</td>
+<td>In</td>
+</tr>
+<tr>
+<td>RB5</td>
+<td>ESTOP</td>
+<td>GPIO input, interrupt-on-change</td>
+<td>In</td>
+</tr>
+<tr>
+<td>RB0–RB3</td>
+<td>DB4–DB7</td>
+<td>GPIO output (LCD data, 4-bit)</td>
+<td>Out</td>
+</tr>
+<tr>
+<td>RC6 / RD4</td>
+<td>LCD_E / LCD_RS</td>
+<td>GPIO output (LCD control)</td>
+<td>Out</td>
+</tr>
+<tr>
+<td>RA2</td>
+<td>LCD_CONTRAST</td>
+<td>PWM output, RC-filtered to LCD V0</td>
+<td>Out</td>
+</tr>
+<tr>
+<td>RA0, RD6, RD7, RF7, RF6</td>
+<td>STATUS_LED, BOARD_1–4_LED</td>
+<td>GPIO output</td>
+<td>Out</td>
+</tr>
+<tr>
+<td>RF5</td>
+<td>DEBUGGING_PB</td>
+<td>GPIO input</td>
+<td>In</td>
+</tr>
+<tr>
+<td>RF4, RE1, RE0, RC1</td>
+<td>DEBUGGING_PIN1–4</td>
+<td>GPIO output (debug timing)</td>
+<td>Out</td>
+</tr>
+<tr>
+<td>RA1, RA5–RA7, RC0, RC4, RD2, RD5, RE2</td>
+<td>SPARE_GPIO J16–J24</td>
+<td>Not used</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
 
 
 
