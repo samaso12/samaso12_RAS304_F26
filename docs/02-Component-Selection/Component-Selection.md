@@ -6,6 +6,17 @@ title: Component Selection
 
 This page compares candidate parts for each major component of my subsystem, the **Bus Master & UI Node** (PIC18F57Q43 Curiosity Nano) for Team 104's force-sensing gripper. The microcontroller was selected for us and is not compared here. All prices are DigiKey single-unit prices at the time of writing.
 
+### Final Major Components (Summary)
+
+| Function | Final Part | Manufacturer | DigiKey # | Unit Cost | Why It Was Chosen |
+| --- | --- | --- | --- | --- | --- |
+| Microcontroller (selected by the course) | PIC18F57Q43 Curiosity Nano | Microchip | 150-DM164150-ND | $10.61 | Five UARTs for the four node links, plus USB programming |
+| Power source | 9 V 1 A wall adapter | Adafruit (63) | 1528-63-ND | $8.95 | Meets the 9 V input requirement and keeps regulator heat low |
+| 5 V regulator | L7805CV, TO-220 | STMicroelectronics | 497-1443-5-ND | $1.28 | In stock in single quantities, 1.5 A rating, thorough datasheet |
+| User display | NHD-0216K1Z-NSW-BBW-L 16×2 LCD | Newhaven Display | 1548-NHD-0216K1Z-NSW-BBW-L-ND | $7.44 | Least expensive, runs on 5 V, standard HD44780 command set |
+
+The comparison tables below show how each choice was made.
+
 ### Power Source (Wall Supply) — **Subsystem: Bus Master & UI Node**
 
 | **Solution** | **Pros** | **Cons** |
