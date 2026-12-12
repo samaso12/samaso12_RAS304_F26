@@ -39,3 +39,35 @@ This page compares candidate parts for each major component of my subsystem, the
 | ![](LCD_SparkFun_SerLCD.png){ width=150 }<br>**Option 3.**<br>SparkFun SerLCD 16x2 (LCD-16396)<br>DigiKey: 1568-16396-ND<br>$35.79/each<br>[SparkFun SerLCD on DigiKey](https://www.digikey.com/en/products/detail/sparkfun-electronics/16396/13171326) | \* On-board ATmega328P handles the display, so the PIC only sends serial (UART, I2C or SPI) commands<br>\* Uses only 1 or 2 PIC pins instead of 6+<br>\* Contrast and backlight are set in software, so no extra components are needed | \* Nearly 5 times the cost of Option 1<br>\* Adds a second microcontroller whose firmware we do not control<br>\* A UART connection would compete with the UART lines the bus master already uses for the team network<br>\* Lower stock (under 200) |
 
 **Choice:** Option 1: Newhaven NHD-0216K1Z-NSW-BBW-L
+
+**Rationale:** The PIC18F57Q43 has plenty of spare digital I/O, so the 6 pins a parallel LCD needs in 4-bit mode are not a real constraint. That removes the main advantage of the SerLCD, which costs nearly five times as much and could conflict with the UART lines used for the team bus. Between the two parallel displays, the Newhaven part is less expensive, accepts a wider supply range, and has a more complete datasheet. Its contrast potentiometer and backlight resistor are passive parts that add very little cost.
+
+### How the Selections Meet the Product Requirements
+
+| Requirement (team Product Requirements) | Selection that meets it |
+| --- | --- |
+| 2.17 A 5 V rail within 4.75–5.25 V from a 9 V input, at up to 1.5 A | The 9 V Adafruit 63 supply feeding the L7805CV (specified for 4.8–5.2 V output, rated 1.5 A) |
+| 6.4 Over-current protection that trips at 1.5 A or less | The 500 mA fuse on the schematic, sized from the [Power Budget](../05-Power-Budget/Power-Budget.md) (163.5 mA worst case with margin) |
+| 1.1 The device gives feedback to the user | The 16×2 Newhaven LCD shows status text, backed up by five indicator LEDs |
+| 3.1, 4.3 Simple assembly and replacement of worn parts | Everything chosen is through-hole or a plug-in module: a TO-220 regulator, an LCD on a 0.1" header and a barrel-jack supply |
+| 5.1 Hardware cost stays within budget | The lowest-cost option that met the specifications was chosen in every table: $8.95 supply, $1.28 regulator, $7.44 LCD |
+
+### Pin Assignments (MCC Configuration)
+
+These are the microcontroller pins used by the parts selected above and by the rest of the subsystem. The same table, with notes on each circuit, is on the [Schematic](../04-Schematic/schematic.md) page.
+
+| PIC18F57Q43 Pin | Net | Peripheral (MCC) | Direction |
+| --- | --- | --- | --- |
+| RC2 / RC3 | C1_UART_TX / C1_UART_RX | UART1 TX / RX (Connector C1, J6) | Out / In |
+| RA3 / RA4 | C2_UART_TX / C2_UART_RX | UART2 TX / RX (Connector C2, J1) | Out / In |
+| RD0 / RD1 | C3_UART_TX / C3_UART_RX | UART3 TX / RX (Connector C3, J13) | Out / In |
+| RF0 / RF1 | C4_UART_TX / C4_UART_RX | UART4 TX / RX (Connector C4, J14) | Out / In |
+| RC5, RC7, RD3, RF2 | C1–C4_ALERT | GPIO input, interrupt-on-change | In |
+| RB5 | ESTOP | GPIO input, interrupt-on-change | In |
+| RB0–RB3 | DB4–DB7 | GPIO output (LCD data, 4-bit) | Out |
+| RC6 / RD4 | LCD_E / LCD_RS | GPIO output (LCD control) | Out |
+| RA2 | LCD_CONTRAST | PWM output, RC-filtered to LCD V0 | Out |
+| RA0, RD6, RD7, RF7, RF6 | STATUS_LED, BOARD_1–4_LED | GPIO output | Out |
+| RF5 | DEBUGGING_PB | GPIO input | In |
+| RF4, RE1, RE0, RC1 | DEBUGGING_PIN1–4 | GPIO output (debug timing) | Out |
+| RA1, RA5–RA7, RC0, RC4, RD2, RD5, RE2 | SPARE_GPIO J16–J24 | Not used | — |
