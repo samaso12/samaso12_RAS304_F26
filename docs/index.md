@@ -8,7 +8,7 @@ as part of<br>
 for<br>
 <font size= "5">Team 104 · RAS 304 · Arizona State University</font><br>
 
-**Submission: Fall 2026**
+<b>Submission: Fall 2026</b>
 </center>
 
 ![Assembled Bus Master and UI Node PCB](06-PCB%20Design/PCB-Final-Front.jpg)
