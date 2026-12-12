@@ -10,6 +10,10 @@ This PCB is the **Bus Master & UI Node (Board 1)** of Team 104's force-sensing g
 
 **Figure 1:** Front of the PCB layout in KiCad, as manufactured.
 
+![KiCad 3D view of the front of the PCB](PCB-3D-Front.png)
+
+**Figure 1b:** KiCad 3D view of the front of the board, with all parts placed.
+
 ## Manufactured PCB
 
 ### Before Assembly
