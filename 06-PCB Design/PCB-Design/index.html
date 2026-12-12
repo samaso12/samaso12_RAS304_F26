@@ -928,6 +928,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#manufactured-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manufactured PCB
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manufactured PCB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#before-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before Assembly
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#after-soldering-and-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After Soldering and Testing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#changes-made-after-manufacturing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1231,6 +1270,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#manufactured-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manufactured PCB
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manufactured PCB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#before-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before Assembly
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#after-soldering-and-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After Soldering and Testing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#changes-made-after-manufacturing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1330,7 +1408,40 @@
 <h2 id="overview">Overview</h2>
 <p>This PCB is the <strong>Bus Master &amp; UI Node (Board 1)</strong> of Team 104's force-sensing gripper. It carries the PIC18F57Q43 Curiosity Nano, the 9 V input and 5 V regulator circuit, the 16×2 LCD, five indicator LEDs, the E-Stop and debug buttons, and four identical 8-pin ribbon connectors to the teammate nodes. The circuit is described on the <a href="../../04-Schematic/schematic/">Schematic</a> page.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../Screenshot%202026-11-24%20114751.png" data-desc-position="bottom"><img alt="PCB layout for the Bus Master and UI Node" src="../Screenshot%202026-11-24%20114751.png"></a></p>
-<p><strong>Figure 1:</strong> Front of the PCB layout as manufactured.</p>
+<p><strong>Figure 1:</strong> Front of the PCB layout in KiCad, as manufactured.</p>
+<h2 id="manufactured-pcb">Manufactured PCB</h2>
+<h3 id="before-assembly">Before Assembly</h3>
+<table>
+<thead>
+<tr>
+<th>Front (raw PCB)</th>
+<th>Back (raw PCB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../PCB-Raw-Front.jpg" data-desc-position="bottom"><img alt="Raw PCB, front" src="../PCB-Raw-Front.jpg"></a></td>
+<td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../PCB-Raw-Back.jpg" data-desc-position="bottom"><img alt="Raw PCB, back" src="../PCB-Raw-Back.jpg"></a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figure 2:</strong> The bare board as received from the manufacturer, before any parts were soldered. The board name <code>SM_TEAM104</code> is printed on the silkscreen next to the LCD footprint.</p>
+<h3 id="after-soldering-and-testing">After Soldering and Testing</h3>
+<table>
+<thead>
+<tr>
+<th>Front (assembled)</th>
+<th>Back (assembled)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../PCB-Final-Front.jpg" data-desc-position="bottom"><img alt="Assembled PCB, front" src="../PCB-Final-Front.jpg"></a></td>
+<td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../PCB-Final-Back.jpg" data-desc-position="bottom"><img alt="Assembled PCB, back" src="../PCB-Final-Back.jpg"></a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figure 3:</strong> The finished board after soldering and testing. It carries the Curiosity Nano (U1), the 16×2 LCD (DS1), the five indicator LEDs, the E-Stop and debug buttons, the four keyed ribbon connectors, the barrel jack, the fuse holder and the L7805 regulator.</p>
 <h2 id="changes-made-after-manufacturing">Changes Made After Manufacturing</h2>
 <ul>
 <li><strong>J6 pin 2 (C1_UART_RX, RC3) does not connect.</strong> UART1 receive was moved to RC4 in firmware with Peripheral Pin Select. RC4 is on the spare-GPIO header J24.</li>
